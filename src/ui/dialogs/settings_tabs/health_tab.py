@@ -1063,7 +1063,7 @@ def on_h3adcrab_clicked(dialog) -> None:
 
 
 def on_r3set_crab_clicked(dialog) -> None:
-    """Confirm and run reset2vanilla script in terminal without emojis."""
+    """Confirm and run the bundled reset2vanilla script in terminal without emojis."""
     reply = ThemedMessageBox.question(
         dialog,
         "Reset Steam to Vanilla",
@@ -1075,7 +1075,8 @@ def on_r3set_crab_clicked(dialog) -> None:
         ThemedMessageBox.StandardButton.No,
     )
     if reply == ThemedMessageBox.StandardButton.Yes:
-        cmd = ["bash", "-c", 'curl -fsSL "https://raw.githubusercontent.com/Deadboy666/h3adcr-b-modul3s/refs/heads/main/reset2vanilla.sh" | bash; echo; echo \'--- Done. Press Enter to close ---\'; read _']
+        from utils.headcrab_reset import RESET2VANILLA_SCRIPT
+        cmd = ["bash", "-c", RESET2VANILLA_SCRIPT + "\necho; echo '--- Done. Press Enter to close ---'; read _"]
         _launch_terminal_and_quit_app(dialog, cmd)
 
 

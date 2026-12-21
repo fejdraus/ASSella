@@ -212,6 +212,7 @@ jobs:
                        test_arm64_gating \
                        test_platform_updates \
                        test_steam_updates \
+                       test_headcrab_reset \
                        test_custom_folder_workflow \
                        test_standalone_custom_folder \
                        test_config_write_safety \
