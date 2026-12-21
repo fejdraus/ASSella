@@ -281,7 +281,7 @@ fi
     test "$LATEST_SHA256" = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
 )
 
-# Verify detect_channel classifies clean stable & hotfix builds as stable (beta only for beta/unknown),
+# Verify detect_channel classifies clean stable & hotfix builds as stable (beta only for beta builds; unknown is stable in this fork),
 # token-aware classifiers reject alpha/latest, jq uses token-aware canary rules, and 'auto' downloads
 # fall back from failed GitHub downloads/checksums to newer-or-equal R2 mirrors in both installers.
 (
@@ -294,7 +294,7 @@ fi
     TARGET_CHANNEL=""; LOCAL_VER="20261109+ASSella-3.1.0"; detect_channel; test "$TARGET_CHANNEL" = "stable"
     TARGET_CHANNEL=""; LOCAL_VER="2.9.9beta"; detect_channel; test "$TARGET_CHANNEL" = "beta"
     TARGET_CHANNEL=""; LOCAL_VER="2.7.0dev"; detect_channel; test "$TARGET_CHANNEL" = "beta"
-    TARGET_CHANNEL=""; LOCAL_VER="Unknown"; detect_channel; test "$TARGET_CHANNEL" = "beta"
+    TARGET_CHANNEL=""; LOCAL_VER="Unknown"; detect_channel; test "$TARGET_CHANNEL" = "stable"  # fork default
     TARGET_CHANNEL=""; LOCAL_VER="3.0.0testing051026003"; detect_channel; test "$TARGET_CHANNEL" = "canary"
     TARGET_CHANNEL=""; LOCAL_VER="v3.2.0-canary.1"; detect_channel; test "$TARGET_CHANNEL" = "canary"
     TARGET_CHANNEL=""; LOCAL_VER="v3.0Release_candidate111026001"; detect_channel; test "$TARGET_CHANNEL" = "canary"
@@ -311,7 +311,7 @@ fi
     fetch_github_json() { printf '%s' "$FAKE_RELEASES_JSON"; }
     resolve_beta_and_stable_releases
     unset -f fetch_github_json
-    test "$TARGET_CHANNEL" = "beta"
+    test "$TARGET_CHANNEL" = "stable"  # fork default
 
     TOKEN_FILTER_JSON='[
       {"tag_name":"v3.9.9-alpha.1","prerelease":true,"draft":false,"target_commitish":"","published_at":"2026-11-12T15:00:00Z","assets":[{"name":"ASSella.AppImage","browser_download_url":"https://example.invalid/alpha/ASSella.AppImage"}]},
