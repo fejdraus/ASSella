@@ -38,7 +38,7 @@
 Install ASSella directly via Konsole / terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/niwia/ASSella/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/fejdraus/ASSella/main/install.sh | bash
 ```
 
 > For step-by-step installation instructions, Steam Deck setup guides, and troubleshooting, visit the official documentation at **[assella.pages.dev](https://assella.pages.dev/)**.

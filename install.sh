@@ -66,7 +66,7 @@ VERSION_TS_FILE="$INSTALL_DESTINATION/version_published_at"
 NIXOS_LAUNCHER="$INSTALL_DESTINATION/launch_nixos.sh"
 
 TARGET_CHANNEL=""
-UPDATE_SERVER="auto"
+UPDATE_SERVER="github"  # fork: the R2 mirror carries only niwia/ASSella builds
 R2_RELEASES_PUBLIC_URL="https://pub-16d0a0f940ee42f89e73b896a22be434.r2.dev"
 LOCAL_VER="Unknown"
 LOCAL_PUBLISHED_AT=""
@@ -457,7 +457,7 @@ detect_channel() {
     local detected
     detected=$(_detect_branch_of_tag "${LOCAL_VER:-}")
     # Default to beta channel on the beta branch installer when not installed/unknown
-    TARGET_CHANNEL="${detected:-beta}"
+    TARGET_CHANNEL="${detected:-stable}"  # fork: only stable hotfix releases are published
 }
 
 prompt_user() {
@@ -932,7 +932,7 @@ get_latest_github_version() {
     detect_channel
 
     if [ "$UPDATE_SERVER" = "auto" ] || [ "$UPDATE_SERVER" = "github" ]; then
-        REL_JSON=$(fetch_github_json "https://api.github.com/repos/niwia/ASSella/releases?per_page=100" || true)
+        REL_JSON=$(fetch_github_json "https://api.github.com/repos/fejdraus/ASSella/releases?per_page=100" || true)
         if [ -n "$REL_JSON" ]; then
             _parse_release_manifest_json "$REL_JSON" "$TARGET_CHANNEL" || true
         fi
@@ -966,7 +966,7 @@ resolve_beta_and_stable_releases() {
 
     local rel_json=""
     if [ "$UPDATE_SERVER" = "auto" ] || [ "$UPDATE_SERVER" = "github" ]; then
-        rel_json=$(fetch_github_json "https://api.github.com/repos/niwia/ASSella/releases?per_page=100" || true)
+        rel_json=$(fetch_github_json "https://api.github.com/repos/fejdraus/ASSella/releases?per_page=100" || true)
         if [ -n "$rel_json" ]; then
             LATEST_VER=""; LATEST_URL=""; LATEST_SHA256=""; LATEST_SHA256_URL=""; LATEST_PUBLISHED_AT=""
             if _parse_release_manifest_json "$rel_json" "beta" "exact"; then
@@ -2044,7 +2044,7 @@ do_install() {
     fi
     if [ -z "$LATEST_URL" ] || [ "$LATEST_VER" = "Unknown" ]; then
         echo -e "${RED}[ERROR] Could not resolve a release download URL from update server '$UPDATE_SERVER' ($TARGET_CHANNEL).${NC}"
-        echo -e "${YELLOW}[INFO] Please download manually from: https://github.com/niwia/ASSella/releases${NC}"
+        echo -e "${YELLOW}[INFO] Please download manually from: https://github.com/fejdraus/ASSella/releases${NC}"
         pause_if_interactive
         return 1
     fi
@@ -2110,7 +2110,7 @@ do_install() {
 
     if [ "$dl_rc" -ne 0 ]; then
         rm -f "$DL_TMP"
-        echo -e "${YELLOW}[INFO] Manual download available at: https://github.com/niwia/ASSella/releases${NC}"
+        echo -e "${YELLOW}[INFO] Manual download available at: https://github.com/fejdraus/ASSella/releases${NC}"
         echo -e "${RED}Refusing to install. Existing installation left untouched.${NC}"
         pause_if_interactive
         return 1
@@ -2728,7 +2728,7 @@ main() {
             get_latest_github_version
             if [ -z "$LATEST_URL" ] || [ "$LATEST_VER" = "Unknown" ]; then
                 echo -e "${RED}[ERROR] Could not check updates from '$UPDATE_SERVER' ($TARGET_CHANNEL).${NC}"
-                echo -e "${YELLOW}[INFO] Download manually from: https://github.com/niwia/ASSella/releases${NC}"
+                echo -e "${YELLOW}[INFO] Download manually from: https://github.com/fejdraus/ASSella/releases${NC}"
                 exit 1
             elif [ "$LOCAL_VER" != "$LATEST_VER" ]; then
                 do_install
