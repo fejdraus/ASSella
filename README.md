@@ -64,4 +64,52 @@ curl -fsSL https://raw.githubusercontent.com/fejdraus/ASSella/main/install.sh | 
 | `--no-anim` | Disable installer animations |
 | `--help`, `-h` | Show all options |
 
+### Full setup with cloud saves (Linux, step by step)
+
+Cloud saves come from [CloudRedirect](https://github.com/crghofficial/cloudredirect). Its official build does not support the current 64-bit Steam client yet; the unofficial x86-64 build by The-J-01 does: **[CloudRedirect Linux x86-64 releases](https://github.com/The-J-01/cloudredirect/releases)** (pre-releases, see [crghofficial/cloudredirect#6](https://github.com/crghofficial/cloudredirect/pull/6)). It is a preview: back up saves you care about.
+
+1. **Install ASSella and Headcrab (SLSsteam):**
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/fejdraus/ASSella/main/install.sh | bash -s -- --stable --with-headcrab
+   ```
+2. **Enable cloud in SLSsteam:** in `~/.config/SLSsteam/config.yaml` set `DisableCloud: no`.
+3. **Run Headcrab again** so it installs its CloudRedirect launcher (it only does this when `DisableCloud: no` is already set): ASSella → Settings → Health → **h3adcrab**, or
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/fejdraus/ASSella/main/install.sh | bash -s -- --headcrab
+   ```
+4. **Install the CloudRedirect app:** from the [latest The-J-01 release](https://github.com/The-J-01/cloudredirect/releases) download `CloudRedirect-…-linux-steamrt64-….flatpak` and its `.sha256`, then:
+   ```bash
+   sha256sum -c CloudRedirect-*.flatpak.sha256
+   flatpak install --user --reinstall ./CloudRedirect-*.flatpak
+   flatpak run org.cloudredirect.CloudRedirect
+   ```
+5. **In CloudRedirect:** on **Setup** deploy the x86-64 library and CLI (they go to `~/.local/share/CloudRedirect`), then sign in to your cloud provider.
+6. **Choose games:** list the games to sync under `AdditionalApps` in `~/.config/SLSsteam/config.yaml`.
+7. **Restart Steam and check** that both libraries are loaded:
+   ```bash
+   grep -E "cloud_redirect|SLSsteam" /proc/$(pgrep -n -x steam)/maps
+   ```
+   CloudRedirect logs to `~/.config/CloudRedirect/cr_debug.log`.
+
+To update or reinstall SLSsteam later, press **h3adcrab** again; there is no need to remove it first.
+
+### Removal (step by step)
+
+Remove in this order, because step 1 runs from ASSella.
+
+1. **Headcrab and SLSsteam:** ASSella → Settings → Health → **r3set-crab**. It restores Steam's own launcher and removes the SLSsteam binaries, `~/.headcrab` and the Headcrab menu entry. `~/.config/SLSsteam` (config, game list, plugins) is kept.
+2. **CloudRedirect** (optional):
+   ```bash
+   flatpak uninstall --user org.cloudredirect.CloudRedirect
+   rm -rf ~/.local/share/CloudRedirect
+   ```
+   Keep `~/.config/CloudRedirect` if you may come back; it holds your provider sign-in. Saves already in the cloud stay there.
+3. **ASSella:**
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/fejdraus/ASSella/main/install.sh | bash -s -- --uninstall
+   ```
+   Your library data in `~/.local/share/ACCELA` is kept; delete that folder too for a full cleanup.
+
+If Steam is installed as a Flatpak, the SLSsteam and CloudRedirect folders are under `~/.var/app/com.valvesoftware.Steam/` instead.
+
 > For step-by-step installation instructions, Steam Deck setup guides, and troubleshooting, visit the official documentation at **[assella.pages.dev](https://assella.pages.dev/)**.
