@@ -41,4 +41,27 @@ Install ASSella directly via Konsole / terminal:
 curl -fsSL https://raw.githubusercontent.com/fejdraus/ASSella/main/install.sh | bash
 ```
 
+Pass options after `bash -s --`. For example, to replace an existing ASSella (including a beta build) with this fork's stable build:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/fejdraus/ASSella/main/install.sh | bash -s -- --stable
+```
+
+| Option | What it does |
+|---|---|
+| `--stable` / `--beta` / `--canary` | Release channel. This fork publishes stable builds only. |
+| `--install`, `-i` | Install or update ASSella without the menu |
+| `--with-headcrab` | Install Headcrab (SLSsteam), then ASSella |
+| `--headcrab` | Run the Headcrab (SLSsteam) installer only |
+| `--update`, `-u` | Update only if a newer release exists |
+| `--menu`, `-m` | Open the maintenance menu |
+| `--uninstall` | Remove ASSella (the AppImage, menu entry and icons; your library data in `~/.local/share/ACCELA` is kept) |
+| `--restore` | Restore the original ACCELA backup |
+| `--yes`, `-y` | Answer yes to all prompts |
+| `--allow-downgrade` | Allow installing an older release on the same channel |
+| `--skip-checksum` | Install even if the checksum does not match |
+| `--server MODE` | Download source: `github` (default in this fork), `auto` or `r2`. The R2 mirror holds upstream builds only. |
+| `--no-anim` | Disable installer animations |
+| `--help`, `-h` | Show all options |
+
 > For step-by-step installation instructions, Steam Deck setup guides, and troubleshooting, visit the official documentation at **[assella.pages.dev](https://assella.pages.dev/)**.

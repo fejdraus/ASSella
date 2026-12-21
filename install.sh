@@ -2750,7 +2750,7 @@ main() {
             echo "  --beta           Target Beta channel (latest pre-release + beta builds)"
             echo "  --canary         Target Canary channel (nightly / testing builds)"
             echo "  --stable         Target Stable channel"
-            echo "  --server MODE    Update source: auto (default), github, or r2"
+            echo "  --server MODE    Update source: github (default), auto, or r2"
             echo "  --r2             Shortcut for --server r2"
             echo ""
             echo "Execution Options:"
