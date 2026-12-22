@@ -538,6 +538,14 @@ fetch_github_json() {
     return 1
 }
 
+# fork: the update-feed branch mirrors the release list, so installs don't hit the
+# 60-requests-per-hour REST API limit; the API is only a fallback.
+RELEASE_FEED_URL="https://raw.githubusercontent.com/fejdraus/ASSella/update-feed/releases.json"
+fetch_release_list() {
+    curl -fsSL --retry 2 --connect-timeout 5 --max-time 15 "$RELEASE_FEED_URL" 2>/dev/null \
+        || fetch_github_json "https://api.github.com/repos/fejdraus/ASSella/releases?per_page=100"
+}
+
 run_headcrab_installer() {
     echo -e "\n${CYAN}${BOLD}=== Running Headcrab (SLSsteam) Installer ===${NC}"
     detect_steam_paths
@@ -932,7 +940,7 @@ get_latest_github_version() {
     detect_channel
 
     if [ "$UPDATE_SERVER" = "auto" ] || [ "$UPDATE_SERVER" = "github" ]; then
-        REL_JSON=$(fetch_github_json "https://api.github.com/repos/fejdraus/ASSella/releases?per_page=100" || true)
+        REL_JSON=$(fetch_release_list || true)
         if [ -n "$REL_JSON" ]; then
             _parse_release_manifest_json "$REL_JSON" "$TARGET_CHANNEL" || true
         fi
@@ -966,7 +974,7 @@ resolve_beta_and_stable_releases() {
 
     local rel_json=""
     if [ "$UPDATE_SERVER" = "auto" ] || [ "$UPDATE_SERVER" = "github" ]; then
-        rel_json=$(fetch_github_json "https://api.github.com/repos/fejdraus/ASSella/releases?per_page=100" || true)
+        rel_json=$(fetch_release_list || true)
         if [ -n "$rel_json" ]; then
             LATEST_VER=""; LATEST_URL=""; LATEST_SHA256=""; LATEST_SHA256_URL=""; LATEST_PUBLISHED_AT=""
             if _parse_release_manifest_json "$rel_json" "beta" "exact"; then
