@@ -1,0 +1,73 @@
+[
+  {
+    "tag_name": "v3.2.1-hotfix1",
+    "prerelease": false,
+    "draft": false,
+    "target_commitish": "main",
+    "created_at": "2026-12-21T18:37:24Z",
+    "published_at": "2026-12-21T18:47:09Z",
+    "html_url": "https://github.com/fejdraus/ASSella/releases/tag/v3.2.1-hotfix1",
+    "assets": [
+      {
+        "name": "ASSella-arm64.AppImage",
+        "browser_download_url": "https://github.com/fejdraus/ASSella/releases/download/v3.2.1-hotfix1/ASSella-arm64.AppImage",
+        "digest": "sha256:248e83801d263028f9453b4b5494ff1e545461495d2da2b7dfec7aea64f334c5"
+      },
+      {
+        "name": "ASSella-arm64.AppImage.sha256",
+        "browser_download_url": "https://github.com/fejdraus/ASSella/releases/download/v3.2.1-hotfix1/ASSella-arm64.AppImage.sha256",
+        "digest": "sha256:e00c0c70468d2e451e16f39940a1ed6b71b33074dd546b4c4047208ec407d677"
+      },
+      {
+        "name": "ASSella-arm64.AppImage.zsync",
+        "browser_download_url": "https://github.com/fejdraus/ASSella/releases/download/v3.2.1-hotfix1/ASSella-arm64.AppImage.zsync",
+        "digest": "sha256:4be5495a111b5e596d1889c77ea3017a1d17f3f9b6768105f5b12004c2a68773"
+      },
+      {
+        "name": "ASSella-arm64.AppImage.zsync.sha256",
+        "browser_download_url": "https://github.com/fejdraus/ASSella/releases/download/v3.2.1-hotfix1/ASSella-arm64.AppImage.zsync.sha256",
+        "digest": "sha256:e8089278f66239dab08f89b092c10d26bd6d500a09cb920bc9b2ce5a3a37302d"
+      },
+      {
+        "name": "ASSella-v3.2.1-hotfix1-linux-source.tar.gz",
+        "browser_download_url": "https://github.com/fejdraus/ASSella/releases/download/v3.2.1-hotfix1/ASSella-v3.2.1-hotfix1-linux-source.tar.gz",
+        "digest": "sha256:689dacf4a84483d74602c9ebb6a6fbc7fd9af3f38dec181ff80889183c62cddf"
+      },
+      {
+        "name": "ASSella-v3.2.1-hotfix1-linux-source.tar.gz.sha256",
+        "browser_download_url": "https://github.com/fejdraus/ASSella/releases/download/v3.2.1-hotfix1/ASSella-v3.2.1-hotfix1-linux-source.tar.gz.sha256",
+        "digest": "sha256:7458e799a883742d922ce9413a09345f8329e906f3d6c52bb4b5f709295440f1"
+      },
+      {
+        "name": "ASSella-v3.2.1-hotfix1-linux-source.zip",
+        "browser_download_url": "https://github.com/fejdraus/ASSella/releases/download/v3.2.1-hotfix1/ASSella-v3.2.1-hotfix1-linux-source.zip",
+        "digest": "sha256:2e34d6fa81f303b8061455d1c5e0e55a48835e493165490a94288b1020eb1d05"
+      },
+      {
+        "name": "ASSella-v3.2.1-hotfix1-linux-source.zip.sha256",
+        "browser_download_url": "https://github.com/fejdraus/ASSella/releases/download/v3.2.1-hotfix1/ASSella-v3.2.1-hotfix1-linux-source.zip.sha256",
+        "digest": "sha256:d0312162e77a8f7ca46a11708506ced3dcb9a376891201ed736a0594a6823ff1"
+      },
+      {
+        "name": "ASSella.AppImage",
+        "browser_download_url": "https://github.com/fejdraus/ASSella/releases/download/v3.2.1-hotfix1/ASSella.AppImage",
+        "digest": "sha256:f92d45b5593fb28d3101ba6c5ebea6a941aba8d0c04401ef513f3ad4cfcc6c80"
+      },
+      {
+        "name": "ASSella.AppImage.sha256",
+        "browser_download_url": "https://github.com/fejdraus/ASSella/releases/download/v3.2.1-hotfix1/ASSella.AppImage.sha256",
+        "digest": "sha256:0b393206c779433b231ab319c0d32f322dd76f0243f63b7eaa73e12c369254c3"
+      },
+      {
+        "name": "ASSella.AppImage.zsync",
+        "browser_download_url": "https://github.com/fejdraus/ASSella/releases/download/v3.2.1-hotfix1/ASSella.AppImage.zsync",
+        "digest": "sha256:22248ee09ab5beb4efe4213687cf7687eb24b19b3df076b8f6125b2106b0af66"
+      },
+      {
+        "name": "ASSella.AppImage.zsync.sha256",
+        "browser_download_url": "https://github.com/fejdraus/ASSella/releases/download/v3.2.1-hotfix1/ASSella.AppImage.zsync.sha256",
+        "digest": "sha256:ad5389ac10abf64ce0c713ea7a5df402726d6a519835a17ad93f3b9ecf966e35"
+      }
+    ]
+  }
+]
