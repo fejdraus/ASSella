@@ -13,6 +13,8 @@ trap 'rm -rf "$TEST_HOME"' EXIT
 
 # Source the beta installer first so this test exercises its real desktop-entry
 # and scalable SVG icon helpers without downloading a release or running the UI.
+# Keep the release list on the stubbed fetch_github_json, not the live update feed.
+export ASSELLA_RELEASE_FEED_URL=""
 # shellcheck source=/dev/null
 source "$REPO_DIR/install.sh"
 
@@ -132,6 +134,16 @@ LATEST_VER=""; LATEST_URL=""
 LATEST_VER=""; LATEST_URL=""
 _parse_release_manifest_json "$FAKE_RELEASES_JSON" "canary"
 test "$LATEST_VER" = "v3.2.0-canary.1"
+
+# The update feed is read first; the REST API is only the fallback
+RELEASE_FEED_URL="https://feed.invalid/releases.json"
+curl() { case "$*" in *feed.invalid*) printf 'FEED' ;; *) return 1 ;; esac; }
+fetch_github_json() { printf 'API'; }
+test "$(fetch_release_list)" = "FEED"
+curl() { return 1; }
+test "$(fetch_release_list)" = "API"
+unset -f curl fetch_github_json
+RELEASE_FEED_URL=""
 
 # Also test resolve_beta_and_stable_releases populates BETA_* and STABLE_* including SHA256
 fetch_github_json() { printf '%s' "$FAKE_RELEASES_JSON"; }

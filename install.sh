@@ -540,9 +540,10 @@ fetch_github_json() {
 
 # fork: the update-feed branch mirrors the release list, so installs don't hit the
 # 60-requests-per-hour REST API limit; the API is only a fallback.
-RELEASE_FEED_URL="https://raw.githubusercontent.com/fejdraus/ASSella/update-feed/releases.json"
+# An empty ASSELLA_RELEASE_FEED_URL skips the feed (the installer tests rely on it).
+RELEASE_FEED_URL="${ASSELLA_RELEASE_FEED_URL-https://raw.githubusercontent.com/fejdraus/ASSella/update-feed/releases.json}"
 fetch_release_list() {
-    curl -fsSL --retry 2 --connect-timeout 5 --max-time 15 "$RELEASE_FEED_URL" 2>/dev/null \
+    { [ -n "$RELEASE_FEED_URL" ] && curl -fsSL --retry 2 --connect-timeout 5 --max-time 15 "$RELEASE_FEED_URL" 2>/dev/null; } \
         || fetch_github_json "https://api.github.com/repos/fejdraus/ASSella/releases?per_page=100"
 }
 
