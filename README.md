@@ -77,19 +77,24 @@ Cloud saves come from [CloudRedirect](https://github.com/crghofficial/cloudredir
    ```bash
    curl -fsSL https://raw.githubusercontent.com/fejdraus/ASSella/main/install.sh | bash -s -- --headcrab
    ```
-4. **Install the CloudRedirect app:** from the [latest The-J-01 release](https://github.com/The-J-01/cloudredirect/releases) download `CloudRedirect-…-linux-steamrt64-….flatpak` and its `.sha256`, then:
+4. **Install the CloudRedirect app** (The-J-01 [preview 11](https://github.com/The-J-01/CloudRedirect/releases/tag/v2.6.6-linux64.11)). Use this exact file: older previews such as `CloudRedirect-2.6.6-linux64.2-x86_64.flatpak` ship a library that fails on current Steam with `Init failed ... no hooks installed`.
    ```bash
-   sha256sum -c CloudRedirect-*.flatpak.sha256
-   flatpak install --user --reinstall ./CloudRedirect-*.flatpak
+   cd ~/Downloads
+   F=CloudRedirect-2.6.6-linux-steamrt64-preview11.flatpak
+   curl -fLO "https://github.com/The-J-01/CloudRedirect/releases/download/v2.6.6-linux64.11/$F"
+   curl -fLO "https://github.com/The-J-01/CloudRedirect/releases/download/v2.6.6-linux64.11/$F.sha256"
+   sha256sum -c "$F.sha256"
+   flatpak install --user --reinstall "./$F"
    flatpak run org.cloudredirect.CloudRedirect
    ```
+   If a newer preview is out, take its `CloudRedirect-…-linux-steamrt64-….flatpak` name from the [releases page](https://github.com/The-J-01/CloudRedirect/releases) and put it in `F` (and the tag in the URLs).
 5. **In CloudRedirect:** on **Setup** deploy the x86-64 library and CLI (they go to `~/.local/share/CloudRedirect`), then sign in to your cloud provider.
 6. **Choose games:** list the games to sync under `AdditionalApps` in `~/.config/SLSsteam/config.yaml`.
 7. **Restart Steam and check** that both libraries are loaded:
    ```bash
    grep -E "cloud_redirect|SLSsteam" /proc/$(pgrep -n -x steam)/maps
    ```
-   CloudRedirect logs to `~/.config/CloudRedirect/cr_debug.log`.
+   CloudRedirect logs to `~/.config/CloudRedirect/cr_debug.log`; `~/.config/CloudRedirect/cloud_redirect.log` must show `CloudRedirect initialized successfully`.
 
 To update or reinstall SLSsteam later, press **h3adcrab** again; there is no need to remove it first.
 
